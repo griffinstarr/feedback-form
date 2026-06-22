@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Feedback Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-background" id="page-background">
+
+    <main class="form-card">
+      <h1>We Value Your Feedback</h1>
+      <p class="subtitle">Fill out the form below — hover over a field for a tip!</p>
+
+      <form id="feedback-form" novalidate>
+
+        <!-- Name field -->
+        <div class="form-group" data-tooltip="Enter your full name">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" />
+          <span class="error-message" id="name-error"></span>
+        </div>
+
+        <!-- Email field -->
+        <div class="form-group" data-tooltip="We'll never share your email">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" />
+          <span class="error-message" id="email-error"></span>
+        </div>
+
+        <!-- Comments field -->
+        <div class="form-group" data-tooltip="Tell us what you think!">
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" rows="5" maxlength="300" placeholder="Type your feedback here..."></textarea>
+          <div class="char-count">
+            <span id="char-count">0</span> / 300 characters
+          </div>
+          <span class="error-message" id="comments-error"></span>
+        </div>
+
+        <!-- Tooltip box (shown on mouseover of any form-group) -->
+        <div id="tooltip-box" class="tooltip-box hidden"></div>
+
+        <button type="submit" id="submit-btn">Submit Feedback</button>
+      </form>
+
+      <!-- Dynamically appended feedback entries go here -->
+      <section id="feedback-display-wrapper">
+        <h2>Submitted Feedback</h2>
+        <div id="feedback-display"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="cp_1.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+/* ---------- Base Reset ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #2b2d42;
+}
+
+.page-background {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* ---------- Card ---------- */
+.form-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 12px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  color: #1f2937;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* ---------- Form Groups ---------- */
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-group.invalid input,
+.form-group.invalid textarea {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.error-message {
+  display: block;
+  min-height: 18px;
+  color: #ef4444;
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.char-count.limit-near {
+  color: #f59e0b;
+}
+
+.char-count.limit-reached {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip-box {
+  position: absolute;
+  background: #1f2937;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  transform: translate(-50%, -120%);
+  transition: opacity 0.15s ease;
+}
+
+.tooltip-box::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1f2937;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- Button ---------- */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Feedback Display ---------- */
+#feedback-display-wrapper {
+  margin-top: 32px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 20px;
+}
+
+#feedback-display-wrapper h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+
+.feedback-entry {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #4f46e5;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  animation: slideIn 0.25s ease;
+  position: relative;
+}
+
+.feedback-entry .entry-name {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.feedback-entry .entry-email {
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.feedback-entry .entry-comments {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.feedback-entry .entry-time {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.feedback-entry .delete-entry-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  color: #9ca3af;
+  border: none;
+  width: auto;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.feedback-entry .delete-entry-btn:hover {
+  color: #ef4444;
+  background: transparent;
+}
+
+.empty-state {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
